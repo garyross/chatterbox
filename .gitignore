@@ -1,0 +1,23 @@
+__pycache__/
+*.pyc
+.ruff_cache/
+
+.venv/
+venv/
+
+inputs/*
+!inputs/README.md
+!inputs/pride-and-prejudice*
+outputs/*
+!outputs/README.md
+*.wav
+# !samples/*.wav
+
+.env
+.DS_Store
+.idea/
+.claude
+CLAUDE.md
+
+dist/
+*.egg-info/

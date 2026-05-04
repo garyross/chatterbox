@@ -1,0 +1,67 @@
+[project]
+name = "chatterbox-tts-local"
+version = "0.1.0"
+description = "Local text-to-speech with voice cloning, powered by Chatterbox-TTS. Supports Apple Silicon (MPS) and NVIDIA CUDA GPUs."
+requires-python = ">=3.11,<3.13"
+license = "MIT"
+readme = "README.md"
+
+dependencies = [
+    "chatterbox-tts>=0.1.7",
+    # macOS: pin torch 2.6.0 for MPS stability
+    "torch==2.6.0; sys_platform == 'darwin'",
+    "torchaudio==2.6.0; sys_platform == 'darwin'",
+    "torchvision; sys_platform == 'darwin'",
+    # Linux: use latest torch from CUDA index
+    "torch>=2.6.0; sys_platform == 'linux'",
+    "torchaudio>=2.6.0; sys_platform == 'linux'",
+    "torchvision; sys_platform == 'linux'",
+    # numpy 2.0 breaks chatterbox-tts and librosa internals
+    "numpy>=1.21.0,<2.0.0",
+    "gradio>=4.0.0",
+    "librosa>=0.9.2",
+    "soundfile>=0.12.1",
+    "scipy>=1.9.0",
+    "resampy>=0.4.2",
+    "transformers>=4.30.0",
+    "accelerate>=0.20.0",
+    "tqdm>=4.64.0",
+    "Pillow>=9.0.0",
+    "spacy>=3.0.0",
+    # resemble-perth uses pkg_resources, removed in setuptools 82
+    "setuptools<82",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+chatterbox-tts = "cli:main"
+
+[[tool.uv.index]]
+name = "pytorch-cu130"
+url = "https://download.pytorch.org/whl/cu130"
+explicit = true
+
+[tool.uv.sources]
+torch = [
+    { index = "pytorch-cu130", marker = "sys_platform == 'linux'" },
+]
+torchaudio = [
+    { index = "pytorch-cu130", marker = "sys_platform == 'linux'" },
+]
+torchvision = [
+    { index = "pytorch-cu130", marker = "sys_platform == 'linux'" },
+]
+
+# chatterbox-tts pins torch==2.6.0; override on Linux to allow CUDA 13.0 wheels
+[tool.uv]
+override-dependencies = [
+    "torch==2.6.0; sys_platform == 'darwin'",
+    "torch>=2.6.0; sys_platform == 'linux'",
+    "torchaudio==2.6.0; sys_platform == 'darwin'",
+    "torchaudio>=2.6.0; sys_platform == 'linux'",
+]
+
+[tool.uv.extra-build-dependencies]
+pkuseg = ["numpy"]

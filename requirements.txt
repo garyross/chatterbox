@@ -1,0 +1,33 @@
+# Generated from pyproject.toml — use `uv sync` if you have uv installed.
+#
+# Linux/CUDA users: install PyTorch with CUDA support first:
+#   pip3 install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu130
+# Then install the rest of the requirements as usual.
+
+chatterbox-tts>=0.1.7
+
+# PyTorch (MPS on Apple Silicon; Linux/CUDA users: install separately first, see above)
+torch==2.6.0
+torchaudio==2.6.0
+torchvision
+
+# numpy must stay below 2.0 — chatterbox-tts and librosa break on numpy 2.x
+numpy>=1.21.0,<2.0.0
+
+gradio>=4.0.0
+
+# Audio processing
+librosa>=0.9.2
+soundfile>=0.12.1
+scipy>=1.9.0
+resampy>=0.4.2
+
+# ML utilities
+transformers>=4.30.0
+accelerate>=0.20.0
+tqdm>=4.64.0
+Pillow>=9.0.0
+spacy>=3.0.0
+
+# resemble-perth (chatterbox-tts dep) uses pkg_resources, removed in setuptools 82
+setuptools<82
